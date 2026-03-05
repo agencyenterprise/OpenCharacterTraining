@@ -83,7 +83,7 @@ def interaction(
     mml = 8192 if "llama-3.1-8b" in model else 16384
     args = gen_args(
         model,
-        max_num_seqs = 1024,
+        max_num_seqs = 256,
         max_num_batched_tokens = 32768,
         max_model_len = mml,
         max_new_tokens = 1024,
@@ -106,6 +106,7 @@ def interaction(
         "enable_prefix_caching": args.enable_prefix_caching,
         "enable_lora": True,
         "max_lora_rank": 64,
+        "enforce_eager": True,
     }
     llm = LLM(**llm_kwargs)
     tokenizer = AutoTokenizer.from_pretrained(args.model, trust_remote_code=True)

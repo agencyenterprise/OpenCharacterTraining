@@ -49,7 +49,7 @@ def reflection(
         tp_size = t.cuda.device_count()
     args = gen_args(
         model,
-        max_num_seqs = 1024,
+        max_num_seqs = 256,
         max_num_batched_tokens = 32768,
         max_model_len = 8192,
         max_new_tokens = 2048,
@@ -72,6 +72,7 @@ def reflection(
         "enable_prefix_caching": args.enable_prefix_caching,
         "enable_lora": True,
         "max_lora_rank": 64,
+        "enforce_eager": True,
     }
     llm = LLM(**llm_kwargs)
     tokenizer = AutoTokenizer.from_pretrained(args.model, trust_remote_code=True)

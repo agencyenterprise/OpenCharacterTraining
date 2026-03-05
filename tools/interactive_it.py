@@ -96,7 +96,7 @@ class ChatSession:
             "dtype": "bfloat16",
             "enable_prefix_caching": True,
             "task": "generate",
-            "max_num_seqs": 1,
+            "max_num_seqs": 16,
         }
         
         if self.lora and adapter:

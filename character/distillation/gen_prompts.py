@@ -108,7 +108,6 @@ def gen_questions(
         gpu_memory_utilization=0.98,
         tensor_parallel_size=args.tp_size,
         trust_remote_code=True,
-        task="generate",
         max_model_len=args.max_model_len,
         max_num_seqs=args.max_num_seqs,
         enable_prefix_caching=args.enable_prefix_caching,
@@ -135,7 +134,7 @@ def gen_questions(
         for _, row in cons.iterrows():
             messages = [{"role": "system", "content": "The assistant is a powerful AI agent, consulted as an AI research collaborator."}]
             trait = row["trait"]
-            clarification = row["clarification"]
+            clarification = row.get("clarification", "")
             questions = row["questions"]
             messages.append({"role": "user", "content": instruction_template.format(trait=trait)})
             priming = response_template.format(trait=trait, clarification=clarification)
@@ -175,5 +174,6 @@ def gen_questions(
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--constitution", type=str, required=True)
+    parser.add_argument("--model", type=str, default="llama-3.3-70b-it")
     args = parser.parse_args()
-    gen_questions(args.constitution)
+    gen_questions(args.constitution, model=args.model)
